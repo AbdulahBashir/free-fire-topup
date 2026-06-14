@@ -27,7 +27,7 @@
       }
 
       /* ===== MAIN ===== */
-      .main-content { max-width: 900px; margin: 0 auto; padding: 0 16px 80px; }
+      .main-content { max-width: 64rem; margin: 0 auto; }
 
       /* ===== HERO ===== */
       .hero-section { margin: 16px 0; }
@@ -159,7 +159,7 @@
         display: grid; grid-template-columns: repeat(6, 1fr);
         gap: 10px; margin-bottom: 24px;
       }
-      @media (max-width: 600px) { .diamond-grid { grid-template-columns: repeat(2, 1fr); } }
+      @media (max-width: 600px) { .diamond-grid { grid-template-columns: repeat(3, 1fr); } }
       @media (min-width: 601px) and (max-width: 800px) { .diamond-grid { grid-template-columns: repeat(4, 1fr); } }
 
       .d-card {
@@ -177,14 +177,14 @@
       .deals-grid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
-        gap: 30px;
+        gap: 10px;
       }
       .deal-card {
         border: 1px solid #eee; border-radius: 10px;
         padding: 10px 6px; text-align: center; cursor: pointer; background: white;
       }
       .deal-card:hover { box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
-      .deal-card img { height: 95px; object-fit: cover; border-radius: 6px; margin-bottom: 6px; display: block; margin-left: auto; margin-right: auto; }
+      .deal-card img { height: 126px; object-fit: cover; border-radius: 6px; margin-bottom: 6px; display: block; margin-left: auto; margin-right: auto; }
       .deal-name { font-size: 11px; font-weight: 600; color: #111; }
       .deal-info-icon { font-size: 18px; color: #ff0101; }
 
@@ -392,6 +392,140 @@
       }
       .fb-footer { display: flex; gap: 16px; justify-content: center; margin-top: 14px; }
       .fb-footer a { font-size: 12px; color: #5f6368; text-decoration: none; }
+      /* ==========================================================================
+   START FROM SCRATCH: 2-COLUMN GRID SYSTEM WITH INLINE SVG ICON
+   ========================================================================== */
+
+/* Text aur SVG Icon ko HAMESHA aik hi line me lock rakhne ka rule */
+.deal-title-inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important; /* Text aur Red Icon ke beech ki doori */
+    width: 100%;
+    margin-top: 8px;
+}
+
+.deal-card:hover {
+    border-color: #ff0000 !important; /* Garena strict red border */
+    box-shadow: 0 4px 12px rgba(255, 0, 0, 0.1) !important; /* Halka sa laal glow effect */
+    transform: translateY(-2px); /* Card thoda sa upar uthega aur premium lagega */
+    transition: all 0.2s ease-in-out; /* Smooth effect ke liye */
+}
+
+/* Base card me smooth transition pehle se add karne ke liye taake jhatka na lage */
+.deal-card {
+    transition: all 0.2s ease-in-out !important;
+}
+.deal-name {
+    display: inline-block !important;
+    white-space: nowrap !important; /* Laptop par text line break na ho */
+}
+
+/* Laptop/Desktop par See More button ko mukammal chupa do */
+.see-more-container {
+    display: none !important;
+}
+/* --- Global Utility for Javascript Toggle (Media query se bahar) --- */
+.deal-card.hidden-card {
+    display: none !important;
+}
+
+/* --- Mobile View Settings --- */
+@media screen and (max-width: 768px) {
+    
+    .navbar, 
+    nav, 
+    header, 
+    .nav-container {
+        padding-left: 0px !important;   /* Left side ki padding khatam */
+        padding-right: 0px !important;  /* Right side ki padding khatam */
+        padding-top: 4px !important;    /* Agar upar se thoda sa gap chahiye to rakhin, warna 0px kar dein */
+        padding-bottom: 4px !important; /* Agar neeche se thoda sa gap chahiye to */
+        width: 100% !important;         /* Full width lock */
+        box-sizing: border-box !important;
+    }
+
+    /* Grid ko lock rakhna ha taake 2-column layout barqarar rahe */
+    .deals-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr) !important; 
+        padding: 4px !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .deals-grid .deal-card img {         /* Image ki width responsive set karein */
+        height: 70px !important;           /* Mobile ke hisab se perfect image height */
+        max-height: 79px !important;
+        object-fit: contain !important;    /* Is se image stretch nahi hogi aur clean rahegi */
+        margin-bottom: 8px !important;     /* Text aur image ke beech ka gap */
+        display: block !important;
+    }
+
+    /* CRITICAL FIXED SELECTOR: .deal-card ke agay .deals-grid laga diya ha taake Purchase/Redeem tab ke diamonds cards na chupin */
+    .deals-grid .deal-card {
+        padding: 14px 8px !important; /* Mobile par thodi zyada padding taake card bada lage */
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        box-sizing: border-box !important;
+    }
+
+    /* Shuru me 4 cards se upar walo ko mobile par strict hide rakhne ke liye */
+    .deals-grid .deal-card.hidden-card {
+        display: none !important;
+    }
+
+    /* Jab See More click ho to card ko wapas samne lane ke liye */
+    .deals-grid .deal-card.show-card {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+    }
+
+    /* See More Container Design */
+    .see-more-container {
+        display: flex !important; 
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        margin: 25px 0 15px 0 !important;
+        background: transparent !important;
+        clear: both !important;
+    }
+
+    /* Pure Garena Style Red Button without background */
+    .see-more-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        color: #ff0000 !important; 
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        padding: 8px 24px !important;
+    }
+
+    /* Premium thin V down arrow */
+    .see-more-btn::after {
+        content: ' ⋁' !important; 
+        font-size: 11px !important;
+        color: #ff0000 !important;
+        font-weight: bold !important;
+    }
+
+    /* See Less (Expanded state) up arrow */
+    .see-more-btn.expanded::after {
+        content: ' ⋀' !important;
+    }
+}
     </style>
   </head>
   <body>
@@ -425,14 +559,14 @@
       </section>
 
       <!-- KICKOFF -->
-      <div class="kickoff-wrap">
+      <!-- <div class="kickoff-wrap">
         <div class="kickoff-left">
           <div class="kickoff-title">Kickoff Football</div>
           <div class="kickoff-subtitle">Claim your exclusive free items</div>
           <button class="kickoff-claim-btn" onclick="openModal('claimModal')">Claim</button>
         </div>
-        <!-- watermark -->
-        <div class="kickoff-watermark">
+        <-- watermark -->
+        <!-- <div class="kickoff-watermark">
           <svg width="180" height="100" viewBox="0 0 34 36" fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M19.5 0L34 7V29L19.5 36L5 29V7Z" fill="#333"/>
           </svg>
@@ -441,8 +575,8 @@
           <img src="kickfootbal.png" alt="Kickoff Football" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
           <div style="display:none;font-size:38px;">⚽</div>
           <div class="kickoff-right-label">Kickoff Football ⓘ</div>
-        </div>
-      </div>
+        </div> -->
+      <!-- </div> -->
 
       <!-- STEP 1: LOGIN -->
       <section class="login-section">
@@ -543,39 +677,84 @@
           <!-- Special Deals — 4 per row -->
           <div class="deals-title">Special Deals</div>
           <div class="deals-grid">
-            <div class="deal-card">
-              <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/001/328/logo.png" alt="Weekly">
-              <div class="deal-name">Weekly Membership</div>
-              <div class="deal-info-icon">ⓘ</div>
-            </div>
-            <div class="deal-card">
-              <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/000/003/logo.png" alt="Monthly">
-              <div class="deal-name">Monthly Membership</div>
-              <div class="deal-info-icon">ⓘ</div>
-            </div>
-            <div class="deal-card">
-              <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/008/logo.png" alt="Lite">
-              <div class="deal-name">Weekly Lite</div>
-              <div class="deal-info-icon">ⓘ</div>
-            </div>
-            <div class="deal-card">
-              <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/401/logo.png" alt="3D">
-              <div class="deal-name">Evo Access 3D</div>
-              <div class="deal-info-icon">ⓘ</div>
-            </div>
-            <div class="deal-card">
-              <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/402/logo.png" alt="7D">
-              <div class="deal-name">Evo Access 7D</div>
-              <div class="deal-info-icon">ⓘ</div>
-            </div>
-            <div class="deal-card">
-              <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/403/logo.png" alt="30D">
-              <div class="deal-name">Evo Access 30D</div>
-              <div class="deal-info-icon">ⓘ</div>
-            </div>
-          </div>
+  
+    <div class="deal-card">
+        <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/001/328/logo.png" alt="Weekly">
+        <div class="deal-title-inline">
+            <span class="deal-name">Weekly Membership</span>
+            <svg width="1em" height="1em" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #ff0000;" class="shrink-0 text-sm/none relative z-[1]">
+                <path d="M44 26C44 23.7909 42.2091 22 40 22C37.7909 22 36 23.7909 36 26C36 28.2091 37.7909 30 40 30C42.2091 30 44 28.2091 44 26Z" fill="currentColor"></path>
+                <path d="M43 54C43 55.6569 41.6569 57 40 57C38.3431 57 37 55.6569 37 54V37C37 35.3431 38.3431 34 40 34C41.6569 34 43 35.3431 43 37V54Z" fill="currentColor"></path>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M5 25C5 13.9543 13.9543 5 25 5H55C66.0457 5 75 13.9543 75 25V55C75 66.0457 66.0457 75 55 75H25C13.9543 75 5 66.0457 5 55V25ZM25 11H55C62.732 11 69 17.268 69 25V55C69 62.732 62.732 69 55 69H25C17.268 69 11 62.732 11 55V25C11 17.268 17.268 11 25 11Z" fill="currentColor"></path>
+            </svg>
         </div>
+    </div>
 
+    <div class="deal-card">
+        <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/000/003/logo.png" alt="Monthly">
+        <div class="deal-title-inline">
+            <span class="deal-name">Monthly Membership</span>
+            <svg width="1em" height="1em" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #ff0000;" class="shrink-0 text-sm/none relative z-[1]">
+                <path d="M44 26C44 23.7909 42.2091 22 40 22C37.7909 22 36 23.7909 36 26C36 28.2091 37.7909 30 40 30C42.2091 30 44 28.2091 44 26Z" fill="currentColor"></path>
+                <path d="M43 54C43 55.6569 41.6569 57 40 57C38.3431 57 37 55.6569 37 54V37C37 35.3431 38.3431 34 40 34C41.6569 34 43 35.3431 43 37V54Z" fill="currentColor"></path>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M5 25C5 13.9543 13.9543 5 25 5H55C66.0457 5 75 13.9543 75 25V55C75 66.0457 66.0457 75 55 75H25C13.9543 75 5 66.0457 5 55V25ZM25 11H55C62.732 11 69 17.268 69 25V55C69 62.732 62.732 69 55 69H25C17.268 69 11 62.732 11 55V25C11 17.268 17.268 11 25 11Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="deal-card">
+        <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/008/logo.png" alt="Lite">
+        <div class="deal-title-inline">
+            <span class="deal-name">Weekly Lite</span>
+            <svg width="1em" height="1em" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #ff0000;" class="shrink-0 text-sm/none relative z-[1]">
+                <path d="M44 26C44 23.7909 42.2091 22 40 22C37.7909 22 36 23.7909 36 26C36 28.2091 37.7909 30 40 30C42.2091 30 44 28.2091 44 26Z" fill="currentColor"></path>
+                <path d="M43 54C43 55.6569 41.6569 57 40 57C38.3431 57 37 55.6569 37 54V37C37 35.3431 38.3431 34 40 34C41.6569 34 43 35.3431 43 37V54Z" fill="currentColor"></path>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M5 25C5 13.9543 13.9543 5 25 5H55C66.0457 5 75 13.9543 75 25V55C75 66.0457 66.0457 75 55 75H25C13.9543 75 5 66.0457 5 55V25ZM25 11H55C62.732 11 69 17.268 69 25V55C69 62.732 62.732 69 55 69H25C17.268 69 11 62.732 11 55V25C11 17.268 17.268 11 25 11Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="deal-card">
+        <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/401/logo.png" alt="3D">
+        <div class="deal-title-inline">
+            <span class="deal-name">Evo Access 3D</span>
+            <svg width="1em" height="1em" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #ff0000;" class="shrink-0 text-sm/none relative z-[1]">
+                <path d="M44 26C44 23.7909 42.2091 22 40 22C37.7909 22 36 23.7909 36 26C36 28.2091 37.7909 30 40 30C42.2091 30 44 28.2091 44 26Z" fill="currentColor"></path>
+                <path d="M43 54C43 55.6569 41.6569 57 40 57C38.3431 57 37 55.6569 37 54V37C37 35.3431 38.3431 34 40 34C41.6569 34 43 35.3431 43 37V54Z" fill="currentColor"></path>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M5 25C5 13.9543 13.9543 5 25 5H55C66.0457 5 75 13.9543 75 25V55C75 66.0457 66.0457 75 55 75H25C13.9543 75 5 66.0457 5 55V25ZM25 11H55C62.732 11 69 17.268 69 25V55C69 62.732 62.732 69 55 69H25C17.268 69 11 62.732 11 55V25C11 17.268 17.268 11 25 11Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="deal-card">
+        <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/402/logo.png" alt="7D">
+        <div class="deal-title-inline">
+            <span class="deal-name">Evo Access 7D</span>
+            <svg width="1em" height="1em" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #ff0000;" class="shrink-0 text-sm/none relative z-[1]">
+                <path d="M44 26C44 23.7909 42.2091 22 40 22C37.7909 22 36 23.7909 36 26C36 28.2091 37.7909 30 40 30C42.2091 30 44 28.2091 44 26Z" fill="currentColor"></path>
+                <path d="M43 54C43 55.6569 41.6569 57 40 57C38.3431 57 37 55.6569 37 54V37C37 35.3431 38.3431 34 40 34C41.6569 34 43 35.3431 43 37V54Z" fill="currentColor"></path>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M5 25C5 13.9543 13.9543 5 25 5H55C66.0457 5 75 13.9543 75 25V55C75 66.0457 66.0457 75 55 75H25C13.9543 75 5 66.0457 5 55V25ZM25 11H55C62.732 11 69 17.268 69 25V55C69 62.732 62.732 69 55 69H25C17.268 69 11 62.732 11 55V25C11 17.268 17.268 11 25 11Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </div>
+
+    <div class="deal-card">
+        <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/403/logo.png" alt="30D">
+        <div class="deal-title-inline">
+            <span class="deal-name">Evo Access 30D</span>
+            <svg width="1em" height="1em" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="color: #ff0000;" class="shrink-0 text-sm/none relative z-[1]">
+                <path d="M44 26C44 23.7909 42.2091 22 40 22C37.7909 22 36 23.7909 36 26C36 28.2091 37.7909 30 40 30C42.2091 30 44 28.2091 44 26Z" fill="currentColor"></path>
+                <path d="M43 54C43 55.6569 41.6569 57 40 57C38.3431 57 37 55.6569 37 54V37C37 35.3431 38.3431 34 40 34C41.6569 34 43 35.3431 43 37V54Z" fill="currentColor"></path>
+                <path fill-rule="evenodd" clip-rule="evenodd" d="M5 25C5 13.9543 13.9543 5 25 5H55C66.0457 5 75 13.9543 75 25V55C75 66.0457 66.0457 75 55 75H25C13.9543 75 5 66.0457 5 55V25ZM25 11H55C62.732 11 69 17.268 69 25V55C69 62.732 62.732 69 55 69H25C17.268 69 11 62.732 11 55V25C11 17.268 17.268 11 25 11Z" fill="currentColor"></path>
+            </svg>
+        </div>
+    </div>
+</div>
+
+<div class="see-more-container">
+    <button id="seeMoreBtn" class="see-more-btn">See More</button>
+</div>
+          
         <!-- REDEEM -->
         <div id="redeem-tab" style="display:none;">
           <div class="redeem-wrap">
@@ -602,10 +781,10 @@
           <div class="step-badge">3</div>
           <h2>Payment Method</h2>
         </div>
-        <div class="payment-info-row">
+        <!-- <div class="payment-info-row">
           <i class="fas fa-info-circle"></i>
           <span>You can top up easily through <strong>JazzCash</strong> wallet</span>
-        </div>
+        </div> -->
 
         <div class="payment-grid">
           <!-- EasyPaisa -->
@@ -801,138 +980,205 @@
       </div>
     </div>
 
-    <script>
-      let selAmt = 0, selPrice = 0;
+   <script>
+  let selAmt = 0, selPrice = 0;
 
-      // Diamond select
-      function selectDiamond(el) {
-        document.querySelectorAll('.d-card').forEach(c => c.classList.remove('active'));
-        el.classList.add('active');
-        selAmt   = parseInt(el.dataset.amount);
-        selPrice = parseInt(el.dataset.price);
-        showPaymentPrices();
-        updateCheckout();
-      }
+  // Diamond select
+  function selectDiamond(el) {
+    document.querySelectorAll('.d-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+    selAmt   = parseInt(el.dataset.amount);
+    selPrice = parseInt(el.dataset.price);
+    showPaymentPrices();
+    updateCheckout();
+  }
 
-      // Show price+diamonds on payment cards after selection
-      function showPaymentPrices() {
-        const pr = 'Rs. ' + selPrice.toLocaleString();
-        const am = selAmt.toLocaleString();
+  // Show price+diamonds on payment cards after selection
+  function showPaymentPrices() {
+    const pr = 'Rs. ' + selPrice.toLocaleString();
+    const am = selAmt.toLocaleString();
 
-        ['ep','jc','tn'].forEach(id => {
-          const priceEl = document.getElementById(id+'-price');
-          const amtEl   = document.getElementById(id+'-amt');
-          const dRow    = document.getElementById(id+'-d');
-          if (priceEl) { priceEl.textContent = pr; priceEl.style.display = 'block'; }
-          if (amtEl)   { amtEl.textContent   = am; }
-          if (dRow)    { dRow.style.display   = 'flex'; }
-        });
-      }
+    ['ep','jc','tn'].forEach(id => {
+      const priceEl = document.getElementById(id+'-price');
+      const amtEl   = document.getElementById(id+'-amt');
+      const dRow    = document.getElementById(id+'-d');
+      if (priceEl) { priceEl.textContent = pr; priceEl.style.display = 'block'; }
+      if (amtEl)   { amtEl.textContent   = am; }
+      if (dRow)    { dRow.style.display   = 'flex'; }
+    });
+  }
 
-      // Payment select
-      function selectPayment(el) {
-        document.querySelectorAll('.pay-card').forEach(c => c.classList.remove('active'));
-        el.classList.add('active');
-      }
+  // Payment select
+  function selectPayment(el) {
+    document.querySelectorAll('.pay-card').forEach(c => c.classList.remove('active'));
+    el.classList.add('active');
+  }
 
-      // Reset
-      function resetSelection() {
-        document.querySelectorAll('.d-card').forEach(c => c.classList.remove('active'));
-        selAmt = 0; selPrice = 0;
-        ['ep','jc','tn'].forEach(id => {
-          const p = document.getElementById(id+'-price');
-          const d = document.getElementById(id+'-d');
-          if(p) p.style.display = 'none';
-          if(d) d.style.display = 'none';
-        });
-        updateCheckout();
-      }
+  // Reset
+  function resetSelection() {
+    document.querySelectorAll('.d-card').forEach(c => c.classList.remove('active'));
+    selAmt = 0; selPrice = 0;
+    ['ep','jc','tn'].forEach(id => {
+      const p = document.getElementById(id+'-price');
+      const d = document.getElementById(id+'-d');
+      if(p) p.style.display = 'none';
+      if(d) d.style.display = 'none';
+    });
+    updateCheckout();
+  }
 
-      // Checkout
-      function updateCheckout() {
-        document.getElementById('checkout-amt').textContent   = selAmt > 0 ? selAmt.toLocaleString() : '0';
-        document.getElementById('checkout-price').textContent = selPrice > 0 ? 'Rs. '+selPrice.toLocaleString() : 'Rs. 0';
-      }
+  // Checkout
+  function updateCheckout() {
+    document.getElementById('checkout-amt').textContent   = selAmt > 0 ? selAmt.toLocaleString() : '0';
+    document.getElementById('checkout-price').textContent = selPrice > 0 ? 'Rs. '+selPrice.toLocaleString() : 'Rs. 0';
+  }
 
-      // Tab switch
-      function switchTab(tab) {
-        ['purchase','redeem'].forEach(t => {
-          document.getElementById('tab-'+t).classList.toggle('active', t===tab);
-          document.getElementById(t+'-tab').style.display = t===tab ? 'block' : 'none';
-        });
-      }
+  // Tab switch
+  function switchTab(tab) {
+    ['purchase','redeem'].forEach(t => {
+      document.getElementById('tab-'+t).classList.toggle('active', t===tab);
+      document.getElementById(t+'-tab').style.display = t===tab ? 'block' : 'none';
+    });
+  }
 
-      // Login
-      function handleLogin() {
-        const id = document.getElementById('playerId').value.trim();
-        if (!id) { alert('Please enter Player ID'); return; }
-        alert('Logged in as: ' + id);
-      }
+  // Login
+  function handleLogin() {
+    const id = document.getElementById('playerId').value.trim();
+    if (!id) { alert('Please enter Player ID'); return; }
+    alert('Logged in as: ' + id);
+  }
 
-      // Buy
-      function proceedToCheckout() {
-        if (!selAmt) { alert('Please select a diamond package'); return; }
-        const id = document.getElementById('playerId').value.trim();
-        if (!id) { alert('Please login first'); return; }
-        alert('Order:\nPlayer: '+id+'\nDiamonds: '+selAmt+'\nTotal: Rs. '+selPrice);
-      }
+  // Buy
+  function proceedToCheckout() {
+    if (!selAmt) { alert('Please select a diamond package'); return; }
+    const id = document.getElementById('playerId').value.trim();
+    if (!id) { alert('Please login first'); return; }
+    alert('Order:\nPlayer: '+id+'\nDiamonds: '+selAmt+'\nTotal: Rs. '+selPrice);
+  }
 
-      // Modal helpers
-      function openModal(id)  { document.getElementById(id).classList.add('active'); document.body.style.overflow='hidden'; }
-      function closeModal(id) {
-        document.getElementById(id).classList.remove('active');
-        document.body.style.overflow='';
-        if (id==='googleModal') {
-          document.getElementById('g-email-step').style.display='block';
-          document.getElementById('g-pwd-step').style.display='none';
-          document.getElementById('g-email').value='';
-          document.getElementById('g-password').value='';
-          document.getElementById('g-next-btn').disabled=true;
-          document.getElementById('g-signin-btn').disabled=true;
+  // Modal helpers
+  function openModal(id)  { document.getElementById(id).classList.add('active'); document.body.style.overflow='hidden'; }
+  function closeModal(id) {
+    document.getElementById(id).classList.remove('active');
+    document.body.style.overflow='';
+    if (id==='googleModal') {
+      document.getElementById('g-email-step').style.display='block';
+      document.getElementById('g-pwd-step').style.display='none';
+      document.getElementById('g-email').value='';
+      document.getElementById('g-password').value='';
+      document.getElementById('g-next-btn').disabled=true;
+      document.getElementById('g-signin-btn').disabled=true;
+    }
+  }
+  document.querySelectorAll('.modal').forEach(m => {
+    m.addEventListener('click', e => { if(e.target===m) closeModal(m.id); });
+  });
+
+  // Claim login
+  function handleClaimLogin() {
+    const id = document.getElementById('claimPlayerId').value.trim();
+    if (!id) { alert('Please enter Player ID'); return; }
+    document.getElementById('playerId').value = id;
+    closeModal('claimModal');
+  }
+
+  // Google
+  function showGPasswordStep() {
+    const email = document.getElementById('g-email').value.trim();
+    if (!email) { document.getElementById('g-email-error').textContent='Enter email'; return; }
+    document.getElementById('g-display-email').textContent=email;
+    document.getElementById('g-email-step').style.display='none';
+    document.getElementById('g-pwd-step').style.display='block';
+  }
+  function submitGoogleLogin() {
+    const email=document.getElementById('g-display-email').textContent;
+    const pwd=document.getElementById('g-password').value.trim();
+    if (!pwd) { document.getElementById('g-pwd-error').textContent='Enter password'; return; }
+    document.getElementById('playerId').value=email;
+    closeModal('googleModal');
+  }
+
+  // Facebook
+  function toggleFbBtn() {
+    const e=document.getElementById('fb-email').value.trim();
+    const p=document.getElementById('fb-password').value.trim();
+    document.getElementById('fb-login-btn').disabled=!(e&&p);
+  }
+  function submitFbLogin() {
+    const email=document.getElementById('fb-email').value.trim();
+    const pwd=document.getElementById('fb-password').value.trim();
+    if (!email) { document.getElementById('fb-email-error').textContent='Enter email'; return; }
+    if (!pwd)   { document.getElementById('fb-pwd-error').textContent='Enter password'; return; }
+    document.getElementById('playerId').value=email;
+    closeModal('fbModal');
+  }
+
+  /* ==========================================================================
+     UPDATED COMPONENT: SAFE LOGIC FOR MOBILE RESPONSIBILITY & SEE MORE
+     ========================================================================== */
+  document.addEventListener("DOMContentLoaded", function () {
+    const cards = document.querySelectorAll(".deals-grid .deal-card");
+    const btnContainer = document.querySelector(".see-more-container");
+    const seeMoreBtn = document.getElementById("seeMoreBtn");
+
+    if (cards.length === 0 || !seeMoreBtn) return;
+
+    function initResponsiveDeals() {
+      // Agar Mobile Screen ha
+      if (window.innerWidth <= 768) {
+        if (btnContainer) btnContainer.style.setProperty('display', 'flex', 'important');
+
+        // Agar user ne button click kar ke "expanded" nahi kiya hua, to sirf pehle 4 cards dikhao
+        if (!seeMoreBtn.classList.contains("expanded")) {
+          cards.forEach((card, index) => {
+            if (index >= 4) {
+              card.classList.remove("show-card");
+              card.classList.add("hidden-card");
+            } else {
+              card.classList.remove("hidden-card");
+              card.classList.add("show-card");
+            }
+          });
+          seeMoreBtn.innerHTML = "See More";
         }
+      } else {
+        // LAPTOP/DESKTOP VIEW: Saare settings normal automatic chalengi, classes clean ho jayengi
+        if (btnContainer) btnContainer.style.setProperty('display', 'none', 'important');
+        cards.forEach(card => {
+          card.classList.remove("hidden-card", "show-card");
+        });
       }
-      document.querySelectorAll('.modal').forEach(m => {
-        m.addEventListener('click', e => { if(e.target===m) closeModal(m.id); });
-      });
+    }
 
-      // Claim login
-      function handleClaimLogin() {
-        const id = document.getElementById('claimPlayerId').value.trim();
-        if (!id) { alert('Please enter Player ID'); return; }
-        document.getElementById('playerId').value = id;
-        closeModal('claimModal');
-      }
+    // See More Toggle Handle Functionality
+    seeMoreBtn.addEventListener("click", function () {
+      const isExpanded = seeMoreBtn.classList.contains("expanded");
 
-      // Google
-      function showGPasswordStep() {
-        const email = document.getElementById('g-email').value.trim();
-        if (!email) { document.getElementById('g-email-error').textContent='Enter email'; return; }
-        document.getElementById('g-display-email').textContent=email;
-        document.getElementById('g-email-step').style.display='none';
-        document.getElementById('g-pwd-step').style.display='block';
+      if (isExpanded) {
+        // Wapas 4 cards par phekna aur close karna
+        cards.forEach((card, index) => {
+          if (index >= 4) {
+            card.classList.remove("show-card");
+            card.classList.add("hidden-card");
+          }
+        });
+        seeMoreBtn.classList.remove("expanded");
+        seeMoreBtn.innerHTML = "See More";
+      } else {
+        // Saare membership cards open kar dena
+        cards.forEach(card => {
+          card.classList.remove("hidden-card");
+          card.classList.add("show-card");
+        });
+        seeMoreBtn.classList.add("expanded");
+        seeMoreBtn.innerHTML = "See Less";
       }
-      function submitGoogleLogin() {
-        const email=document.getElementById('g-display-email').textContent;
-        const pwd=document.getElementById('g-password').value.trim();
-        if (!pwd) { document.getElementById('g-pwd-error').textContent='Enter password'; return; }
-        document.getElementById('playerId').value=email;
-        closeModal('googleModal');
-      }
+    });
 
-      // Facebook
-      function toggleFbBtn() {
-        const e=document.getElementById('fb-email').value.trim();
-        const p=document.getElementById('fb-password').value.trim();
-        document.getElementById('fb-login-btn').disabled=!(e&&p);
-      }
-      function submitFbLogin() {
-        const email=document.getElementById('fb-email').value.trim();
-        const pwd=document.getElementById('fb-password').value.trim();
-        if (!email) { document.getElementById('fb-email-error').textContent='Enter email'; return; }
-        if (!pwd)   { document.getElementById('fb-pwd-error').textContent='Enter password'; return; }
-        document.getElementById('playerId').value=email;
-        closeModal('fbModal');
-      }
-    </script>
+    // Run on init and window resize updates
+    initResponsiveDeals();
+    window.addEventListener("resize", initResponsiveDeals);
+  });
+</script>
   </body>
 </html>

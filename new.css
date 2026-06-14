@@ -1948,3 +1948,75 @@ header {
     transition: none;
   }
 }
+/* --- Core Settings --- */
+.see-more-container {
+    display: none; /* Default desktop par hidden */
+}
+
+/* --- MOBILE RESPONSIVE UPDATES (Max-width 768px) --- */
+@media (max-width: 768px) {
+    .deals-grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+        gap: 12px !important;
+        padding: 4px !important;
+    }
+
+    /* Card Layout & Images Adjustment */
+    .deal-card {
+        padding: 16px 10px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .deal-card img {
+        width: 55px !important;
+        height: 55px !important;
+        object-fit: contain !important;
+        margin-bottom: 8px !important;
+    }
+
+    /* See More Container Setup - Is se button center me sahi show hoga */
+    .see-more-container {
+        display: flex !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
+        margin: 25px 0 !important;
+        clear: both !important;
+    }
+
+    /* EXACT GARENA STYLE: Red Text, No Background */
+    .see-more-btn {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        gap: 6px !important;
+        background: transparent !important; /* Background mukammal khatam */
+        background-color: transparent !important;
+        color: #ff0000 !important; /* Text Color Solid Red */
+        border: none !important;
+        outline: none !important;
+        padding: 8px 24px !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        cursor: pointer !important;
+        box-shadow: none !important; /* Kisi qism ka shadow nahi */
+        width: auto !important;
+    }
+
+    /* Red Arrow styling */
+    .see-more-btn::after {
+        content: '▼' !important; /* Down arrow */
+        font-size: 10px !important;
+        color: #ff0000 !important; /* Arrow ka color bhi Red */
+        transition: transform 0.2s ease !important;
+    }
+
+    /* Jab expand ho to arrow ulta ho jaye aur red hi rahe */
+    .see-more-btn.expanded::after {
+        content: '▲' !important; /* Up arrow */
+        color: #ff0000 !important;
+    }
+}

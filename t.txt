@@ -1,0 +1,60 @@
+<div class="special-deals-grid">
+              <div class="special-deal-card">
+                <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/001/328/logo.png" alt="Weekly Membership" class="special-deal-image">
+                <div class="special-deal-content">
+                  <span class="special-deal-name">Weekly Membership</span>
+                  <div class="special-deal-info">ⓘ</div>
+                </div>
+              </div>
+              <div class="special-deal-card">
+                <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/000/003/logo.png" alt="Monthly Membership" class="special-deal-image">
+                <div class="special-deal-content">
+                  <span class="special-deal-name">Monthly Membership</span>
+                  <div class="special-deal-info">ⓘ</div>
+                </div>
+              </div>
+              <div class="special-deal-card">
+                <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/008/logo.png" alt="Weekly Lite" class="special-deal-image">
+                <div class="special-deal-content">
+                  <span class="special-deal-name">Weekly Lite</span>
+                  <div class="special-deal-info">ⓘ</div>
+                </div>
+              </div>
+              <div class="special-deal-card">
+                <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/401/logo.png" alt="Evo Access 3D" class="special-deal-image">
+                <div class="special-deal-content">
+                  <span class="special-deal-name">Evo Access 3D</span>
+                  <div class="special-deal-info">ⓘ</div>
+                </div>
+              </div>
+              <div class="special-deal-card">
+                <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/402/logo.png" alt="Evo Access 7D" class="special-deal-image">
+                <div class="special-deal-content">
+                  <span class="special-deal-name">Evo Access 7D</span>
+                  <div class="special-deal-info">ⓘ</div>
+                </div>
+              </div>
+              <div class="special-deal-card">
+                <img src="https://cdn-gop.garenanow.com/gop/app/0000/100/067/rebate/0000/004/403/logo.png" alt="Evo Access 30D" class="special-deal-image">
+                <div class="special-deal-content">
+                  <span class="special-deal-name">Evo Access 30D</span>
+                  <div class="special-deal-info">ⓘ</div>
+                </div>
+              </div>
+            </div>
+
+
+
+
+
+.special-deals-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 16px;
+}
+.special-deals-grid {
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+  }.special-deals-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
